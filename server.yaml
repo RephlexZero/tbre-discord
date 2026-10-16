@@ -1,333 +1,354 @@
-# Imported from "TBRe" by `concord import`.
-# Keys identify things (concord.lock.json maps them to Discord IDs);
-# names are what Discord shows. Change a name to rename; keep the key.
-guild_id: '1532118942154232083'
+# TBRe Discord server.
+#
+# Keys (`key:`, and category keys under `categories:`) are permanent
+# identities, mapped to Discord IDs by concord.lock.json. Change `name:` to
+# rename something; keep the key.
+#
+# Mode is authoritative: this file is the whole truth for everything it
+# manages. A field left out means Discord's default (no topic, no tags, ...).
+#
+# Conventions
+# - Categories are "<name> <emoji>". Channels are lower-case; subteam
+#   channels are "<slug>-main" (chat) and "<slug>-forum" (questions, issues,
+#   orders: one post per thing, so nothing gets lost in scrollback).
+# - Every text channel has a topic and every forum has guidelines and tags.
+# - Permissions live on categories; channels stay synced unless they say
+#   otherwise. Server-wide powers live on roles, not per-channel overrides.
+
+guild_id: "1532118942154232083"
 concord:
   mode: authoritative
-roles:
-- key: director
-  name: Director
-  color: '#ff0000'
-  hoist: true
-  permissions:
-  - ADMINISTRATOR
-- key: lead
-  name: Lead
-  color: '#ff00ff'
-  hoist: true
-  permissions:
-  - MANAGE_GUILD_EXPRESSIONS
-  - MANAGE_EVENTS
-  - CREATE_GUILD_EXPRESSIONS
-  - CREATE_EVENTS
-- key: outboard-mech
-  name: Outboard Mech
-  color: '#3498db'
-  hoist: true
-- key: inboard-mech
-  name: Inboard Mech
-  color: '#206694'
-  hoist: true
-- key: vehicle-dynamics
-  name: Vehicle Dynamics
-  color: '#a84300'
-  hoist: true
-- key: chassis
-  name: Chassis
-  color: '#e67e22'
-  hoist: true
-- key: controls-and-software
-  name: Controls and Software
-  color: '#1abc9c'
-  hoist: true
-- key: systems
-  name: Systems
-  color: '#11806a'
-  hoist: true
-- key: electronics
-  name: Electronics
-  color: '#2ecc71'
-  hoist: true
-- key: driverless
-  name: Driverless
-  color: '#1f8b4c'
-  hoist: true
-- key: aero
-  name: Aero
-  color: '#e91e63'
-  hoist: true
-- key: powertrain
-  name: Powertrain
-  color: '#ad1457'
-  hoist: true
-- key: trackside
-  name: Trackside
-  color: '#9b59b6'
-  hoist: true
-- key: statics
-  name: Statics
-  color: '#71368a'
-  hoist: true
-- key: alumni
-  name: Alumni
-  color: '#f4ff00'
-  hoist: true
-- key: mech
-  name: MECH
-- key: ime
-  name: IME
-- key: eee
-  name: EEE
-- key: cse
-  name: CSE
-- key: comp
-  name: COMP
-- key: robo
-  name: ROBO
-- key: bops
-  name: BOPS
-- key: chem
-  name: CHEM
-- key: 4th-year
-  name: 4th Year
-- key: 3rd-year
-  name: 3rd Year
-- key: on-placement
-  name: On Placement
-- key: 2nd-year
-  name: 2nd Year
-- key: 1st-year
-  name: 1st Year
-- key: everyone
-  name: '@everyone'
-  permissions:
-  - CREATE_INSTANT_INVITE
-  - ADD_REACTIONS
-  - STREAM
-  - VIEW_CHANNEL
-  - SEND_MESSAGES
-  - EMBED_LINKS
-  - ATTACH_FILES
-  - READ_MESSAGE_HISTORY
-  - USE_EXTERNAL_EMOJIS
-  - CONNECT
-  - SPEAK
-  - USE_VAD
-  - CHANGE_NICKNAME
-  - USE_APPLICATION_COMMANDS
-  - REQUEST_TO_SPEAK
-  - CREATE_PUBLIC_THREADS
-  - CREATE_PRIVATE_THREADS
-  - USE_EXTERNAL_STICKERS
-  - SEND_MESSAGES_IN_THREADS
-  - USE_EMBEDDED_ACTIVITIES
-  - USE_SOUNDBOARD
-  - USE_EXTERNAL_SOUNDS
-  - SEND_VOICE_MESSAGES
-  - BIT_47
-  - BIT_48
-  - SEND_POLLS
-  - USE_EXTERNAL_APPS
-channels:
-- key: rules
-  type: text
-  name: rules
-  overrides:
-    '@everyone':
-      deny:
-      - SEND_MESSAGES
-- key: announcements
-  type: announcement
-  name: announcements
-  overrides:
-    '@everyone':
-      deny:
-      - SEND_MESSAGES
-    Lead:
-      allow:
-      - ADD_REACTIONS
-      - SEND_MESSAGES
-      - SEND_TTS_MESSAGES
+
+roles: # highest first
+  - key: director
+    name: Director
+    color: "#ff0000"
+    hoist: true
+    permissions: [ADMINISTRATOR]
+  - key: mod
+    name: Mod
+    color: "#607d8b"
+    hoist: true
+    permissions:
       - MANAGE_MESSAGES
+      - MANAGE_THREADS
+      - PIN_MESSAGES
+      - MANAGE_NICKNAMES
+      - TIMEOUT_MEMBERS
+      - KICK_MEMBERS
+      - VIEW_AUDIT_LOG
+  - key: lead
+    name: Lead
+    color: "#ff00ff"
+    hoist: true
+    permissions:
+      - MANAGE_GUILD_EXPRESSIONS
+      - CREATE_GUILD_EXPRESSIONS
+      - MANAGE_EVENTS
+      - CREATE_EVENTS
+      # Close, lock and pin forum posts, and apply moderated tags
+      # (Agreed, Approved, ...) in every forum.
+      - MANAGE_THREADS
+      - PIN_MESSAGES
+
+  # Subteams. Mentionable, so anyone can ask a whole subteam: "@Aero ...".
+  - { key: outboard-mech, name: Outboard Mech, color: "#3498db", hoist: true, mentionable: true }
+  - { key: inboard-mech, name: Inboard Mech, color: "#206694", hoist: true, mentionable: true }
+  - { key: vehicle-dynamics, name: Vehicle Dynamics, color: "#a84300", hoist: true, mentionable: true }
+  - { key: chassis, name: Chassis, color: "#e67e22", hoist: true, mentionable: true }
+  - { key: controls-and-software, name: Controls and Software, color: "#1abc9c", hoist: true, mentionable: true }
+  - { key: systems, name: Systems, color: "#11806a", hoist: true, mentionable: true }
+  - { key: electronics, name: Electronics, color: "#2ecc71", hoist: true, mentionable: true }
+  - { key: driverless, name: Driverless, color: "#1f8b4c", hoist: true, mentionable: true }
+  - { key: aero, name: Aero, color: "#e91e63", hoist: true, mentionable: true }
+  - { key: powertrain, name: Powertrain, color: "#ad1457", hoist: true, mentionable: true }
+  - { key: trackside, name: Trackside, color: "#9b59b6", hoist: true, mentionable: true }
+  - { key: statics, name: Statics, color: "#71368a", hoist: true, mentionable: true }
+  - { key: alumni, name: Alumni, color: "#f4ff00", hoist: true }
+
+  # Course and year: picked during onboarding; no colour, not hoisted.
+  - { key: mech, name: MECH }
+  - { key: ime, name: IME }
+  - { key: eee, name: EEE }
+  - { key: cse, name: CSE }
+  - { key: comp, name: COMP }
+  - { key: robo, name: ROBO }
+  - { key: bops, name: BOPS }
+  - { key: chem, name: CHEM }
+  - { key: 4th-year, name: 4th Year }
+  - { key: 3rd-year, name: 3rd Year }
+  - { key: on-placement, name: On Placement }
+  - { key: 2nd-year, name: 2nd Year }
+  - { key: 1st-year, name: 1st Year }
+
+  - key: everyone
+    name: "@everyone"
+    permissions:
+      - CREATE_INSTANT_INVITE
+      - ADD_REACTIONS
+      - STREAM
+      - VIEW_CHANNEL
+      - SEND_MESSAGES
       - EMBED_LINKS
       - ATTACH_FILES
       - READ_MESSAGE_HISTORY
-      - MENTION_EVERYONE
       - USE_EXTERNAL_EMOJIS
-      - MANAGE_WEBHOOKS
+      - CONNECT
+      - SPEAK
+      - USE_VAD
+      - CHANGE_NICKNAME
       - USE_APPLICATION_COMMANDS
-      - MANAGE_THREADS
+      - REQUEST_TO_SPEAK
       - CREATE_PUBLIC_THREADS
+      - CREATE_PRIVATE_THREADS
       - USE_EXTERNAL_STICKERS
       - SEND_MESSAGES_IN_THREADS
       - USE_EMBEDDED_ACTIVITIES
+      - USE_SOUNDBOARD
+      - USE_EXTERNAL_SOUNDS
       - SEND_VOICE_MESSAGES
+      - BIT_47
+      - BIT_48
       - SEND_POLLS
       - USE_EXTERNAL_APPS
-      - PIN_MESSAGES
-      - BYPASS_SLOWMODE
-- key: wiki
-  type: forum
-  name: wiki
-- key: introductions
-  type: text
-  name: introductions
-- key: moderator-only
-  type: text
-  name: moderator-only
-  overrides:
-    '@everyone':
-      deny:
-      - VIEW_CHANNEL
+
+tag_sets:
+  # Every subteam forum: what kind of post it is, then where it's at.
+  base:
+    - { name: Question, emoji: "❓" }
+    - { name: Issue, emoji: "🐛" }
+    - { name: Testing, emoji: "🧪" }
+    - { name: How-to, emoji: "📘" }
+    - { name: Ordering, emoji: "🛒" }
+    - { name: Open, emoji: "🟢" }
+    - { name: In Progress, emoji: "🟡" }
+    - { name: Blocked, emoji: "🔴" }
+    - { name: Resolved, emoji: "✅" }
+  subteams:
+    [Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, VD, Driverless, Trackside, Statics]
+  staff:
+    - { name: Discussion, emoji: "💬" }
+    - { name: Decision, emoji: "⚖️" }
+    - { name: Action, emoji: "📌" }
+    - { name: Done, emoji: "✅" }
+
+templates:
+  # One per subteam: a chat channel and a forum for anything that needs an
+  # answer or a record.
+  subteam:
+    channels:
+      - key: main
+        type: text
+        name: "{slug}-main"
+        topic: "Day-to-day chat for {team}. Questions, issues and orders go in #{slug}-forum so they don't get lost."
+      - key: forum
+        type: forum
+        name: "{slug}-forum"
+        tags: [base, "{subsystems}"]
+        require_tag: true
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: |
+          One post per question, issue, test or order.
+          Title: short and specific ("Upright M8 thread stripped", not "help").
+          First message: what you need, why, the deadline, and who you need.
+          Tag the type and the subsystem. Switch to Resolved when it's done.
+
+# Uncategorised: what everyone should see first.
+channels:
+  - key: rules
+    type: text
+    name: rules
+    topic: "Read before posting. Breaking these gets you a timeout."
+    overrides:
+      "@everyone": { deny: [SEND_MESSAGES, CREATE_PUBLIC_THREADS, CREATE_PRIVATE_THREADS] }
+  - key: announcements
+    type: announcement
+    name: announcements
+    topic: "Team-wide news from leads and directors. Turn on notifications."
+    overrides:
+      "@everyone": { deny: [SEND_MESSAGES, CREATE_PUBLIC_THREADS, CREATE_PRIVATE_THREADS] }
+      Lead: { allow: [SEND_MESSAGES, MENTION_EVERYONE, PIN_MESSAGES] }
+      Director: { allow: [SEND_MESSAGES, MENTION_EVERYONE, PIN_MESSAGES] }
+  - key: wiki
+    type: forum
+    name: wiki
+    tags:
+      - { name: Guide, emoji: "📘" }
+      - { name: Process, emoji: "🔁" }
+      - { name: Reference, emoji: "📐" }
+      - { name: Onboarding, emoji: "👋" }
+    require_tag: true
+    layout: list
+    sort: created
+    guidelines: |
+      The team's long-lived knowledge. One post per topic; keep the first
+      message up to date instead of adding corrections below it.
+      Leads and directors create posts; everyone can reply with questions.
+    overrides:
+      "@everyone": { deny: [CREATE_POSTS] }
+      Lead: { allow: [CREATE_POSTS] }
+      Director: { allow: [CREATE_POSTS] }
+  - key: introductions
+    type: text
+    name: introductions
+    topic: "New here? Say hi: your name, course, year and subteam."
+  - key: moderator-only
+    type: text
+    name: moderator-only
+    topic: "Moderation notes and reports. Directors and mods only."
+    private: [Director, Mod]
+
 categories:
-  text-channels:
-    name: Text channels
+  community:
+    name: "general 💬"
     channels:
-    - key: general
-      type: text
-      name: general
-    - key: off-topic
-      type: text
-      name: off-topic
+      - key: general
+        type: text
+        name: general
+        topic: "Anything TBRe that isn't subteam-specific. Welcome messages land here."
+      - key: off-topic
+        type: text
+        name: off-topic
+        topic: "Not about the car."
+      - key: gallery
+        type: forum
+        name: gallery
+        layout: gallery
+        sort: created
+        default_reaction: "🔥"
+        tags:
+          - { name: Workshop, emoji: "🔧" }
+          - { name: Testing, emoji: "🏁" }
+          - { name: Events, emoji: "🎪" }
+          - { name: Social, emoji: "🎉" }
+        guidelines: "Photos and videos of the car, the workshop and the team. One post per day or event. Marketing may reuse these."
+
   directors:
-    name: directors
-    overrides:
-      '@everyone':
-        deny:
-        - VIEW_CHANNEL
-        - CONNECT
+    name: "directors 🏛️"
+    private: [Director]
     channels:
-    - key: directors-main
-      type: text
-      name: directors-main
-      overrides:
-        '@everyone':
-          deny:
-          - VIEW_CHANNEL
-      sync: false
-    - key: directors-forum
-      type: forum
-      name: directors-forum
+      - key: directors-main
+        type: text
+        name: directors-main
+        topic: "Directors only."
+      - key: directors-forum
+        type: forum
+        name: directors-forum
+        tags: [staff]
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: "One post per decision or action. Record the outcome in the first message, then tag it Done."
+      - { key: directors-voice, type: voice, name: Directors }
+
   leads:
-    name: leads
-    overrides:
-      '@everyone':
-        deny:
-        - VIEW_CHANNEL
-        - CONNECT
-      Lead:
-        allow:
-        - VIEW_CHANNEL
-        - CONNECT
+    name: "leads 🧭"
+    private: [Lead, Director]
     channels:
-    - key: leads-general
-      type: text
-      name: leads-general
-    - key: leads-forum
-      type: forum
-      name: leads-forum
+      - key: leads-general
+        type: text
+        name: leads-general
+        topic: "Cross-subteam coordination between leads."
+      - key: leads-forum
+        type: forum
+        name: leads-forum
+        tags: [staff]
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: "One post per decision or action. Record the outcome in the first message, then tag it Done."
+      - { key: leads-voice, type: voice, name: Leads }
+
+  engineering:
+    name: "engineering 🏁"
+    channels:
+      - key: engineering-main
+        type: text
+        name: engineering-main
+        topic: "Whole-car engineering: packaging, integration, mass and cost. Subteam-only chat goes in its own category."
+      - key: interfaces
+        type: forum
+        name: interfaces
+        layout: list
+        sort: activity
+        guidelines: |
+          One post per subteam boundary. Title it "A ↔ B" (e.g. "Elec ↔ Powertrain").
+          The first message is the current agreement: connectors, mounting,
+          envelopes, loads, signals. Leads create posts and tag Agreed; everyone replies.
+        tags: [subteams, { name: Agreed, emoji: "🤝", moderated: true }, { name: Under Change, emoji: "🚧" }]
+        overrides:
+          "@everyone": { deny: [CREATE_POSTS] }
+          Lead: { allow: [CREATE_POSTS] }
+      - key: design-reviews
+        type: forum
+        name: design-reviews
+        require_tag: true
+        layout: list
+        sort: activity
+        guidelines: |
+          What is being reviewed, and the requirements it must meet.
+          Evidence (calcs, sims, test data) and CAD/drawing links.
+          Interfaces affected, reviewers wanted, and the deadline.
+          Leads tag the outcome: Approved or Changes Requested.
+        tags:
+          - { name: Concept, emoji: "💡" }
+          - { name: Detailed, emoji: "📐" }
+          - { name: Pre-manufacture, emoji: "🏭" }
+          - subteams
+          - { name: Approved, emoji: "✅", moderated: true }
+          - { name: Changes Requested, emoji: "🔁", moderated: true }
+
+  # Subteams. Category names are the full name; channels use the short slug.
   mech-inboard:
-    name: mech-inboard🔨
-    channels:
-    - key: inboard-main
-      type: text
-      name: inboard-main
-    - key: inboard-forum
-      type: forum
-      name: inboard-forum
+    template: subteam
+    name: "mech-inboard 🔩"
+    vars: { slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
   mech-outboard:
-    name: mech-outboard🔧
-    channels:
-    - key: outboard-main
-      type: text
-      name: outboard-main
-    - key: outboard-forum
-      type: forum
-      name: outboard-forum
+    template: subteam
+    name: "mech-outboard 🛞"
+    vars: { slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
   powertrain:
-    name: powertrain🛞
-    channels:
-    - key: powertrain-main
-      type: text
-      name: powertrain-main
-    - key: powertrain-forum
-      type: forum
-      name: powertrain-forum
+    template: subteam
+    name: "powertrain ⚙️"
+    vars: { slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
   elec:
-    name: elec🛰️
-    channels:
-    - key: elec-main
-      type: text
-      name: elec-main
-    - key: elec-forum
-      type: forum
-      name: elec-forum
+    template: subteam
+    name: "elec ⚡"
+    vars: { slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
-    name: systems🔌
-    channels:
-    - key: systems-main
-      type: text
-      name: systems-main
-    - key: systems-forum
-      type: forum
-      name: systems-forum
+    template: subteam
+    name: "systems 🧩"
+    vars: { slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
-    name: controls 💻
-    channels:
-    - key: controls-main
-      type: text
-      name: controls-main
-    - key: controls-forum
-      type: forum
-      name: controls-forum
+    template: subteam
+    name: "controls 💻"
+    vars: { slug: controls, team: Controls and Software, subsystems: [VCU, Torque Vectoring, Telemetry, Firmware] }
   aero:
-    name: aero✈️
-    channels:
-    - key: aero-main
-      type: text
-      name: aero-main
-    - key: aero-forum
-      type: forum
-      name: aero-forum
+    template: subteam
+    name: "aero 🌬️"
+    vars: { slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
   vehicle-dynamics:
-    name: vehicle-dynamics🪄
-    channels:
-    - key: vd-main
-      type: text
-      name: vd-main
-    - key: vd-forum
-      type: forum
-      name: vd-forum
+    template: subteam
+    name: "vehicle-dynamics 🪄"
+    vars: { slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
   driverless:
-    name: driverless🤖
-    channels:
-    - key: driverless-main
-      type: text
-      name: driverless-main
-    - key: driverless-forum
-      type: forum
-      name: driverless-forum
+    template: subteam
+    name: "driverless 🤖"
+    vars: { slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
   trackside:
-    name: trackside🏎️
-    channels:
-    - key: trackside-main
-      type: text
-      name: trackside-main
-    - key: trackside-forum
-      type: forum
-      name: trackside-forum
+    template: subteam
+    name: "trackside 🏎️"
+    vars: { slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
   statics:
-    name: statics 📈
+    template: subteam
+    name: "statics 📈"
+    vars: { slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
+
+  voice:
+    name: "voice 🔊"
     channels:
-    - key: statics-main
-      type: text
-      name: statics-main
-    - key: statics-forum
-      type: forum
-      name: statics-forum
-  voice-channels:
-    name: Voice channels
-    channels:
-    - key: general-2
-      type: voice
-      name: General
+      - { key: voice-lounge, type: voice, name: Lounge }
+      - { key: voice-meeting-1, type: voice, name: Meeting Room 1 }
+      - { key: voice-meeting-2, type: voice, name: Meeting Room 2 }

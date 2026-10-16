@@ -1,0 +1,402 @@
+concord plan for TBRe (1532118942154232083)
+
+Roles
+  + create   @Mod  #607d8b, hoisted, KICK_MEMBERS, VIEW_AUDIT_LOG, MANAGE_MESSAGES, MANAGE_NICKNAMES, MANAGE_THREADS, MODERATE_MEMBERS, PIN_MESSAGES
+  ~ update   @Lead
+      permissions  +MANAGE_THREADS +PIN_MESSAGES
+  ~ update   @Outboard Mech
+      mentionable  false → true
+  ~ update   @Inboard Mech
+      mentionable  false → true
+  ~ update   @Vehicle Dynamics
+      mentionable  false → true
+  ~ update   @Chassis
+      mentionable  false → true
+  ~ update   @Controls and Software
+      mentionable  false → true
+  ~ update   @Systems
+      mentionable  false → true
+  ~ update   @Electronics
+      mentionable  false → true
+  ~ update   @Driverless
+      mentionable  false → true
+  ~ update   @Aero
+      mentionable  false → true
+  ~ update   @Powertrain
+      mentionable  false → true
+  ~ update   @Trackside
+      mentionable  false → true
+  ~ update   @Statics
+      mentionable  false → true
+  ~ reorder  roles (highest first)
+      before: Concord, Director, Lead, Outboard Mech, Inboard Mech, Vehicle Dynamics, Chassis, Controls and Software, Systems, Electronics, Driverless, Aero, Powertrain, Trackside, Statics, Alumni, MECH, IME, EEE, CSE, COMP, ROBO, BOPS, CHEM, 4th Year, 3rd Year, On Placement, 2nd Year, 1st Year
+      after:  Concord, Director, Mod, Lead, Outboard Mech, Inboard Mech, Vehicle Dynamics, Chassis, Controls and Software, Systems, Electronics, Driverless, Aero, Powertrain, Trackside, Statics, Alumni, MECH, IME, EEE, CSE, COMP, ROBO, BOPS, CHEM, 4th Year, 3rd Year, On Placement, 2nd Year, 1st Year
+
+Channels
+  + create   category engineering 🏁
+  + create   #gallery in general 💬  (forum)
+      guidelines: Photos and videos of the car, the workshop and the team. ...
+      tags: 🔧 Workshop, 🏁 Testing, 🎪 Events, 🎉 Social
+      layout: gallery
+      sort: created
+      default_reaction: 🔥
+  + create   🔊Directors in directors 🏛️  (voice)
+      perms: @everyone deny VIEW_CHANNEL
+      perms: Director allow VIEW_CHANNEL
+  + create   🔊Leads in leads 🧭  (voice)
+      perms: @everyone deny VIEW_CHANNEL
+      perms: Director allow VIEW_CHANNEL
+      perms: Lead allow VIEW_CHANNEL
+  + create   #engineering-main in engineering 🏁  (text)
+      topic: Whole-car engineering: packaging, integration, mass and c...
+  + create   #interfaces in engineering 🏁  (forum)
+      guidelines: One post per subteam boundary. Title it "A ↔ B" (e.g. "El...
+      tags: Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, VD, Driverless, Trackside, Statics, 🤝 Agreed [mod], 🚧 Under Change
+      layout: list
+      sort: activity
+      perms: @everyone deny CREATE_POSTS
+      perms: Lead allow CREATE_POSTS
+  + create   #design-reviews in engineering 🏁  (forum)
+      guidelines: What is being reviewed, and the requirements it must meet...
+      tags: 💡 Concept, 📐 Detailed, 🏭 Pre-manufacture, Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, VD, Driverless, Trackside, Statics, ✅ Approved [mod], 🔁 Changes Requested [mod]
+      require_tag: true
+      layout: list
+      sort: activity
+  + create   🔊Meeting Room 1 in voice 🔊  (voice)
+  + create   🔊Meeting Room 2 in voice 🔊  (voice)
+  ~ update   #rules
+      topic        (empty) → "Read before posting. Breaking these gets you a timeout."
+  ~ update   #announcements
+      topic        (empty) → "Team-wide news from leads and directors. Turn on notifica..."
+  ~ update   #wiki
+      topic        (empty) → "The team's long-lived knowledge. One post per topic; keep..."
+      require_tag  false → true
+      sort         activity → created
+  ~ update   #introductions
+      topic        (empty) → "New here? Say hi: your name, course, year and subteam."
+  ~ update   #moderator-only
+      topic        (empty) → "Moderation notes and reports. Directors and mods only."
+  ~ update   category Text channels
+      name         Text channels → general 💬
+  ~ update   #general
+      topic        (empty) → "Anything TBRe that isn't subteam-specific. Welcome messag..."
+  ~ update   #off-topic
+      topic        (empty) → "Not about the car."
+  ~ update   category directors
+      name         directors → directors 🏛️
+  ~ update   #directors-main
+      topic        (empty) → "Directors only."
+  ~ update   #directors-forum
+      topic        (empty) → "One post per decision or action. Record the outcome in th..."
+      auto_archive 1d → 1w
+  ~ update   category leads
+      name         leads → leads 🧭
+  ~ update   #leads-general
+      topic        (empty) → "Cross-subteam coordination between leads."
+  ~ update   #leads-forum
+      topic        (empty) → "One post per decision or action. Record the outcome in th..."
+      auto_archive 1d → 1w
+  ~ update   category mech-inboard🔨
+      name         mech-inboard🔨 → mech-inboard 🔩
+  ~ update   #inboard-main
+      topic        (empty) → "Day-to-day chat for Inboard Mech. Questions, issues and o..."
+  ~ update   #inboard-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category mech-outboard🔧
+      name         mech-outboard🔧 → mech-outboard 🛞
+  ~ update   #outboard-main
+      topic        (empty) → "Day-to-day chat for Outboard Mech. Questions, issues and ..."
+  ~ update   #outboard-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category powertrain🛞
+      name         powertrain🛞 → powertrain ⚙️
+  ~ update   #powertrain-main
+      topic        (empty) → "Day-to-day chat for Powertrain. Questions, issues and ord..."
+  ~ update   #powertrain-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category elec🛰️
+      name         elec🛰️ → elec ⚡
+  ~ update   #elec-main
+      topic        (empty) → "Day-to-day chat for Electronics. Questions, issues and or..."
+  ~ update   #elec-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category systems🔌
+      name         systems🔌 → systems 🧩
+  ~ update   #systems-main
+      topic        (empty) → "Day-to-day chat for Systems. Questions, issues and orders..."
+  ~ update   #systems-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   #controls-main
+      topic        (empty) → "Day-to-day chat for Controls and Software. Questions, iss..."
+  ~ update   #controls-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category aero✈️
+      name         aero✈️ → aero 🌬️
+  ~ update   #aero-main
+      topic        (empty) → "Day-to-day chat for Aero. Questions, issues and orders go..."
+  ~ update   #aero-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category vehicle-dynamics🪄
+      name         vehicle-dynamics🪄 → vehicle-dynamics 🪄
+  ~ update   #vd-main
+      topic        (empty) → "Day-to-day chat for Vehicle Dynamics. Questions, issues a..."
+  ~ update   #vd-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category driverless🤖
+      name         driverless🤖 → driverless 🤖
+  ~ update   #driverless-main
+      topic        (empty) → "Day-to-day chat for Driverless. Questions, issues and ord..."
+  ~ update   #driverless-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category trackside🏎️
+      name         trackside🏎️ → trackside 🏎️
+  ~ update   #trackside-main
+      topic        (empty) → "Day-to-day chat for Trackside. Questions, issues and orde..."
+  ~ update   #trackside-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   #statics-main
+      topic        (empty) → "Day-to-day chat for Statics. Questions, issues and orders..."
+  ~ update   #statics-forum
+      topic        (empty) → "One post per question, issue, test or order. ⏎ Title: sho..."
+      require_tag  false → true
+      auto_archive 1d → 1w
+  ~ update   category Voice channels
+      name         Voice channels → voice 🔊
+  ~ update   🔊General
+      name         General → Lounge
+  ~ tags     #wiki
+      + Guide
+      + Process
+      + Reference
+      + Onboarding
+  ~ tags     #directors-forum
+      + Discussion
+      + Decision
+      + Action
+      + Done
+  ~ tags     #leads-forum
+      + Discussion
+      + Decision
+      + Action
+      + Done
+  ~ tags     #inboard-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Chassis
+      + Pedal Box
+      + Steering
+      + Seat
+      + Firewall
+  ~ tags     #outboard-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Uprights
+      + Hubs
+      + Wishbones
+      + Brakes
+      + Wheels
+  ~ tags     #powertrain-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Motor
+      + Inverter
+      + Gearbox
+      + Cooling
+      + Driveshafts
+  ~ tags     #elec-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Accumulator
+      + BMS
+      + LV Harness
+      + HV Harness
+      + PCBs
+  ~ tags     #systems-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Requirements
+      + Integration
+      + Validation
+      + Docs
+  ~ tags     #controls-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + VCU
+      + Torque Vectoring
+      + Telemetry
+      + Firmware
+  ~ tags     #aero-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Front Wing
+      + Rear Wing
+      + Undertray
+      + CFD
+      + Wind Tunnel
+  ~ tags     #vd-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Kinematics
+      + Tyres
+      + Sim
+      + Setup
+  ~ tags     #driverless-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Perception
+      + SLAM
+      + Planning
+      + Control
+      + Sim
+  ~ tags     #trackside-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Logistics
+      + Spares
+      + Setup Sheets
+      + Data
+      + Safety
+  ~ tags     #statics-forum
+      + Question
+      + Issue
+      + Testing
+      + How-to
+      + Ordering
+      + Open
+      + In Progress
+      + Blocked
+      + Resolved
+      + Business Plan
+      + Cost Report
+      + Design Event
+      + Sponsorship
+      + Outreach
+  ~ perms    #rules
+        @everyone      deny +CREATE_PUBLIC_THREADS +CREATE_PRIVATE_THREADS
+  ~ perms    #announcements
+        @everyone      deny +CREATE_PUBLIC_THREADS +CREATE_PRIVATE_THREADS
+      + Director       allow +SEND_MESSAGES +MENTION_EVERYONE +PIN_MESSAGES
+        Lead           allow -ADD_REACTIONS -SEND_TTS_MESSAGES -MANAGE_MESSAGES -EMBED_LINKS -ATTACH_FILES -READ_MESSAGE_HISTORY -USE_EXTERNAL_EMOJIS -MANAGE_WEBHOOKS -USE_APPLICATION_COMMANDS -MANAGE_THREADS -CREATE_PUBLIC_THREADS -USE_EXTERNAL_STICKERS -SEND_MESSAGES_IN_THREADS -USE_EMBEDDED_ACTIVITIES -SEND_VOICE_MESSAGES -SEND_POLLS -USE_EXTERNAL_APPS -BYPASS_SLOWMODE
+  ~ perms    #wiki
+      + @everyone      deny +CREATE_POSTS
+      + Director       allow +CREATE_POSTS
+      + Lead           allow +CREATE_POSTS
+  ~ perms    #moderator-only
+      + Director       allow +VIEW_CHANNEL
+      + Mod            allow +VIEW_CHANNEL
+  ~ perms    category directors 🏛️
+        @everyone      deny -CONNECT
+      + Director       allow +VIEW_CHANNEL
+      + re-syncs 2 channel(s): #directors-main, #directors-forum
+  ~ perms    category leads 🧭
+        @everyone      deny -CONNECT
+      + Director       allow +VIEW_CHANNEL
+        Lead           allow -CONNECT
+      + re-syncs 2 channel(s): #leads-general, #leads-forum
+  ~ reorder  categories
+      before: general 💬, directors 🏛️, leads 🧭, mech-inboard 🔩, mech-outboard 🛞, powertrain ⚙️, elec ⚡, systems 🧩, controls 💻, aero 🌬️, vehicle-dynamics 🪄, driverless 🤖, trackside 🏎️, statics 📈, voice 🔊
+      after:  general 💬, directors 🏛️, leads 🧭, engineering 🏁, mech-inboard 🔩, mech-outboard 🛞, powertrain ⚙️, elec ⚡, systems 🧩, controls 💻, aero 🌬️, vehicle-dynamics 🪄, driverless 🤖, trackside 🏎️, statics 📈, voice 🔊
+  ~ reorder  general 💬
+      before: general, off-topic
+      after:  general, off-topic, gallery
+  ~ reorder  directors 🏛️
+      before: directors-main, directors-forum
+      after:  directors-main, directors-forum, Directors
+  ~ reorder  leads 🧭
+      before: leads-general, leads-forum
+      after:  leads-general, leads-forum, Leads
+  ~ reorder  voice 🔊
+      before: Lounge
+      after:  Lounge, Meeting Room 1, Meeting Room 2
+
+Plan: 10 to create, 84 to update, 2 to reorder.
