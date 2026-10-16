@@ -19,16 +19,55 @@ guild_id: "1532118942154232083"
 concord:
   mode: authoritative
 
+# Colours
+# - A name shows the colour of its highest coloured role. Only Director and
+#   the subteams have one, so everyone, leads included, shows their subteam
+#   colour; Lead is hoisted, so leads still get their own group in the list.
+# - Families share a hue range: mechanical = blues/violets, electrical =
+#   greens, software = purples/pinks, operations = warm, aero = cyan.
+# - Every colour is at least 3.5:1 against both Discord themes (#313338 dark,
+#   #ffffff light); Director's gold trades a little light-theme contrast for
+#   staying gold.
+#
+# Permissions
+# - Server-wide powers live on roles; channel overrides only restrict.
+# - Nobody but the concord bot has Administrator: it ignores every channel
+#   override, so one compromised account would be the whole server. Directors
+#   get every management permission explicitly, and the private categories
+#   list Director, so nothing is hidden from them.
+
 roles: # highest first
   - key: director
     name: Director
-    color: "#ff0000"
+    color: "#c99a0a"
     hoist: true
-    permissions: [ADMINISTRATOR]
+    permissions:
+      - MANAGE_GUILD
+      - MANAGE_ROLES
+      - MANAGE_CHANNELS
+      - MANAGE_WEBHOOKS
+      - MANAGE_GUILD_EXPRESSIONS
+      - CREATE_GUILD_EXPRESSIONS
+      - MANAGE_EVENTS
+      - CREATE_EVENTS
+      - VIEW_AUDIT_LOG
+      - VIEW_GUILD_INSIGHTS
+      - KICK_MEMBERS
+      - BAN_MEMBERS
+      - TIMEOUT_MEMBERS
+      - MANAGE_NICKNAMES
+      - MANAGE_MESSAGES
+      - MANAGE_THREADS
+      - PIN_MESSAGES
+      - MENTION_EVERYONE
+      - MUTE_MEMBERS
+      - DEAFEN_MEMBERS
+      - MOVE_MEMBERS
+      - PRIORITY_SPEAKER
+      - BYPASS_SLOWMODE
   - key: mod
     name: Mod
-    color: "#607d8b"
-    hoist: true
+    # A job, not an identity: no colour, not hoisted.
     permissions:
       - MANAGE_MESSAGES
       - MANAGE_THREADS
@@ -36,10 +75,12 @@ roles: # highest first
       - MANAGE_NICKNAMES
       - TIMEOUT_MEMBERS
       - KICK_MEMBERS
+      - MUTE_MEMBERS
+      - MOVE_MEMBERS
       - VIEW_AUDIT_LOG
+      - BYPASS_SLOWMODE
   - key: lead
     name: Lead
-    color: "#ff00ff"
     hoist: true
     permissions:
       - MANAGE_GUILD_EXPRESSIONS
@@ -50,21 +91,29 @@ roles: # highest first
       # (Agreed, Approved, ...) in every forum.
       - MANAGE_THREADS
       - PIN_MESSAGES
+      # Pull people into a meeting room.
+      - MOVE_MEMBERS
 
   # Subteams. Mentionable, so anyone can ask a whole subteam: "@Aero ...".
-  - { key: outboard-mech, name: Outboard Mech, color: "#3498db", hoist: true, mentionable: true }
-  - { key: inboard-mech, name: Inboard Mech, color: "#206694", hoist: true, mentionable: true }
-  - { key: vehicle-dynamics, name: Vehicle Dynamics, color: "#a84300", hoist: true, mentionable: true }
-  - { key: chassis, name: Chassis, color: "#e67e22", hoist: true, mentionable: true }
-  - { key: controls-and-software, name: Controls and Software, color: "#1abc9c", hoist: true, mentionable: true }
-  - { key: systems, name: Systems, color: "#11806a", hoist: true, mentionable: true }
-  - { key: electronics, name: Electronics, color: "#2ecc71", hoist: true, mentionable: true }
-  - { key: driverless, name: Driverless, color: "#1f8b4c", hoist: true, mentionable: true }
-  - { key: aero, name: Aero, color: "#e91e63", hoist: true, mentionable: true }
-  - { key: powertrain, name: Powertrain, color: "#ad1457", hoist: true, mentionable: true }
-  - { key: trackside, name: Trackside, color: "#9b59b6", hoist: true, mentionable: true }
-  - { key: statics, name: Statics, color: "#71368a", hoist: true, mentionable: true }
-  - { key: alumni, name: Alumni, color: "#f4ff00", hoist: true }
+  # The member list groups hoisted roles in this order, by family.
+  # Mechanical: blues and violets.
+  - { key: outboard-mech, name: Outboard Mech, color: "#128ddf", hoist: true, mentionable: true }
+  - { key: inboard-mech, name: Inboard Mech, color: "#5483f1", hoist: true, mentionable: true }
+  - { key: chassis, name: Chassis, color: "#7b7bf0", hoist: true, mentionable: true }
+  - { key: vehicle-dynamics, name: Vehicle Dynamics, color: "#9e6df3", hoist: true, mentionable: true }
+  # Aero: cyan.
+  - { key: aero, name: Aero, color: "#0d979c", hoist: true, mentionable: true }
+  # Electrical: greens.
+  - { key: powertrain, name: Powertrain, color: "#659611", hoist: true, mentionable: true }
+  - { key: electronics, name: Electronics, color: "#1c9d3c", hoist: true, mentionable: true }
+  - { key: systems, name: Systems, color: "#119b6d", hoist: true, mentionable: true }
+  # Software: purples and pinks.
+  - { key: controls-and-software, name: Controls and Software, color: "#c954e7", hoist: true, mentionable: true }
+  - { key: driverless, name: Driverless, color: "#e547b5", hoist: true, mentionable: true }
+  # Operations: warm.
+  - { key: trackside, name: Trackside, color: "#e65c0c", hoist: true, mentionable: true }
+  - { key: statics, name: Statics, color: "#e75757", hoist: true, mentionable: true }
+  - { key: alumni, name: Alumni, color: "#8e877f", hoist: true }
 
   # Course and year: picked during onboarding; no colour, not hoisted.
   - { key: mech, name: MECH }
@@ -81,36 +130,41 @@ roles: # highest first
   - { key: 2nd-year, name: 2nd Year }
   - { key: 1st-year, name: 1st Year }
 
+  # What every member can do. No moderation or @everyone pings; joining
+  # needs manual approval, so members may invite (useful for recruiting).
   - key: everyone
     name: "@everyone"
     permissions:
-      - CREATE_INSTANT_INVITE
-      - ADD_REACTIONS
-      - STREAM
+      # Basics
       - VIEW_CHANNEL
+      - READ_MESSAGE_HISTORY
+      - CHANGE_NICKNAME
+      - CREATE_INSTANT_INVITE
+      # Messages
       - SEND_MESSAGES
+      - SEND_VOICE_MESSAGES
       - EMBED_LINKS
       - ATTACH_FILES
-      - READ_MESSAGE_HISTORY
+      - ADD_REACTIONS
       - USE_EXTERNAL_EMOJIS
-      - CONNECT
-      - SPEAK
-      - USE_VAD
-      - CHANGE_NICKNAME
+      - USE_EXTERNAL_STICKERS
+      - SEND_POLLS
       - USE_APPLICATION_COMMANDS
-      - REQUEST_TO_SPEAK
+      - USE_EXTERNAL_APPS
+      # Threads
       - CREATE_PUBLIC_THREADS
       - CREATE_PRIVATE_THREADS
-      - USE_EXTERNAL_STICKERS
       - SEND_MESSAGES_IN_THREADS
-      - USE_EMBEDDED_ACTIVITIES
+      # Voice
+      - CONNECT
+      - SPEAK
+      - STREAM
+      - USE_VAD
+      - REQUEST_TO_SPEAK
+      - SET_VOICE_CHANNEL_STATUS
       - USE_SOUNDBOARD
       - USE_EXTERNAL_SOUNDS
-      - SEND_VOICE_MESSAGES
-      - BIT_47
-      - BIT_48
-      - SEND_POLLS
-      - USE_EXTERNAL_APPS
+      - USE_EMBEDDED_ACTIVITIES
 
 tag_sets:
   # Every subteam forum: what kind of post it is, then where it's at.
@@ -281,6 +335,7 @@ categories:
         overrides:
           "@everyone": { deny: [CREATE_POSTS] }
           Lead: { allow: [CREATE_POSTS] }
+          Director: { allow: [CREATE_POSTS] }
       - key: design-reviews
         type: forum
         name: design-reviews
