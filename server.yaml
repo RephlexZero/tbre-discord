@@ -1,0 +1,333 @@
+# Imported from "TBRe" by `concord import`.
+# Keys identify things (concord.lock.json maps them to Discord IDs);
+# names are what Discord shows. Change a name to rename; keep the key.
+guild_id: '1532118942154232083'
+concord:
+  mode: authoritative
+roles:
+- key: director
+  name: Director
+  color: '#ff0000'
+  hoist: true
+  permissions:
+  - ADMINISTRATOR
+- key: lead
+  name: Lead
+  color: '#ff00ff'
+  hoist: true
+  permissions:
+  - MANAGE_GUILD_EXPRESSIONS
+  - MANAGE_EVENTS
+  - CREATE_GUILD_EXPRESSIONS
+  - CREATE_EVENTS
+- key: outboard-mech
+  name: Outboard Mech
+  color: '#3498db'
+  hoist: true
+- key: inboard-mech
+  name: Inboard Mech
+  color: '#206694'
+  hoist: true
+- key: vehicle-dynamics
+  name: Vehicle Dynamics
+  color: '#a84300'
+  hoist: true
+- key: chassis
+  name: Chassis
+  color: '#e67e22'
+  hoist: true
+- key: controls-and-software
+  name: Controls and Software
+  color: '#1abc9c'
+  hoist: true
+- key: systems
+  name: Systems
+  color: '#11806a'
+  hoist: true
+- key: electronics
+  name: Electronics
+  color: '#2ecc71'
+  hoist: true
+- key: driverless
+  name: Driverless
+  color: '#1f8b4c'
+  hoist: true
+- key: aero
+  name: Aero
+  color: '#e91e63'
+  hoist: true
+- key: powertrain
+  name: Powertrain
+  color: '#ad1457'
+  hoist: true
+- key: trackside
+  name: Trackside
+  color: '#9b59b6'
+  hoist: true
+- key: statics
+  name: Statics
+  color: '#71368a'
+  hoist: true
+- key: alumni
+  name: Alumni
+  color: '#f4ff00'
+  hoist: true
+- key: mech
+  name: MECH
+- key: ime
+  name: IME
+- key: eee
+  name: EEE
+- key: cse
+  name: CSE
+- key: comp
+  name: COMP
+- key: robo
+  name: ROBO
+- key: bops
+  name: BOPS
+- key: chem
+  name: CHEM
+- key: 4th-year
+  name: 4th Year
+- key: 3rd-year
+  name: 3rd Year
+- key: on-placement
+  name: On Placement
+- key: 2nd-year
+  name: 2nd Year
+- key: 1st-year
+  name: 1st Year
+- key: everyone
+  name: '@everyone'
+  permissions:
+  - CREATE_INSTANT_INVITE
+  - ADD_REACTIONS
+  - STREAM
+  - VIEW_CHANNEL
+  - SEND_MESSAGES
+  - EMBED_LINKS
+  - ATTACH_FILES
+  - READ_MESSAGE_HISTORY
+  - USE_EXTERNAL_EMOJIS
+  - CONNECT
+  - SPEAK
+  - USE_VAD
+  - CHANGE_NICKNAME
+  - USE_APPLICATION_COMMANDS
+  - REQUEST_TO_SPEAK
+  - CREATE_PUBLIC_THREADS
+  - CREATE_PRIVATE_THREADS
+  - USE_EXTERNAL_STICKERS
+  - SEND_MESSAGES_IN_THREADS
+  - USE_EMBEDDED_ACTIVITIES
+  - USE_SOUNDBOARD
+  - USE_EXTERNAL_SOUNDS
+  - SEND_VOICE_MESSAGES
+  - BIT_47
+  - BIT_48
+  - SEND_POLLS
+  - USE_EXTERNAL_APPS
+channels:
+- key: rules
+  type: text
+  name: rules
+  overrides:
+    '@everyone':
+      deny:
+      - SEND_MESSAGES
+- key: announcements
+  type: announcement
+  name: announcements
+  overrides:
+    '@everyone':
+      deny:
+      - SEND_MESSAGES
+    Lead:
+      allow:
+      - ADD_REACTIONS
+      - SEND_MESSAGES
+      - SEND_TTS_MESSAGES
+      - MANAGE_MESSAGES
+      - EMBED_LINKS
+      - ATTACH_FILES
+      - READ_MESSAGE_HISTORY
+      - MENTION_EVERYONE
+      - USE_EXTERNAL_EMOJIS
+      - MANAGE_WEBHOOKS
+      - USE_APPLICATION_COMMANDS
+      - MANAGE_THREADS
+      - CREATE_PUBLIC_THREADS
+      - USE_EXTERNAL_STICKERS
+      - SEND_MESSAGES_IN_THREADS
+      - USE_EMBEDDED_ACTIVITIES
+      - SEND_VOICE_MESSAGES
+      - SEND_POLLS
+      - USE_EXTERNAL_APPS
+      - PIN_MESSAGES
+      - BYPASS_SLOWMODE
+- key: wiki
+  type: forum
+  name: wiki
+- key: introductions
+  type: text
+  name: introductions
+- key: moderator-only
+  type: text
+  name: moderator-only
+  overrides:
+    '@everyone':
+      deny:
+      - VIEW_CHANNEL
+categories:
+  text-channels:
+    name: Text channels
+    channels:
+    - key: general
+      type: text
+      name: general
+    - key: off-topic
+      type: text
+      name: off-topic
+  directors:
+    name: directors
+    overrides:
+      '@everyone':
+        deny:
+        - VIEW_CHANNEL
+        - CONNECT
+    channels:
+    - key: directors-main
+      type: text
+      name: directors-main
+      overrides:
+        '@everyone':
+          deny:
+          - VIEW_CHANNEL
+      sync: false
+    - key: directors-forum
+      type: forum
+      name: directors-forum
+  leads:
+    name: leads
+    overrides:
+      '@everyone':
+        deny:
+        - VIEW_CHANNEL
+        - CONNECT
+      Lead:
+        allow:
+        - VIEW_CHANNEL
+        - CONNECT
+    channels:
+    - key: leads-general
+      type: text
+      name: leads-general
+    - key: leads-forum
+      type: forum
+      name: leads-forum
+  mech-inboard:
+    name: mech-inboard🔨
+    channels:
+    - key: inboard-main
+      type: text
+      name: inboard-main
+    - key: inboard-forum
+      type: forum
+      name: inboard-forum
+  mech-outboard:
+    name: mech-outboard🔧
+    channels:
+    - key: outboard-main
+      type: text
+      name: outboard-main
+    - key: outboard-forum
+      type: forum
+      name: outboard-forum
+  powertrain:
+    name: powertrain🛞
+    channels:
+    - key: powertrain-main
+      type: text
+      name: powertrain-main
+    - key: powertrain-forum
+      type: forum
+      name: powertrain-forum
+  elec:
+    name: elec🛰️
+    channels:
+    - key: elec-main
+      type: text
+      name: elec-main
+    - key: elec-forum
+      type: forum
+      name: elec-forum
+  systems:
+    name: systems🔌
+    channels:
+    - key: systems-main
+      type: text
+      name: systems-main
+    - key: systems-forum
+      type: forum
+      name: systems-forum
+  controls:
+    name: controls 💻
+    channels:
+    - key: controls-main
+      type: text
+      name: controls-main
+    - key: controls-forum
+      type: forum
+      name: controls-forum
+  aero:
+    name: aero✈️
+    channels:
+    - key: aero-main
+      type: text
+      name: aero-main
+    - key: aero-forum
+      type: forum
+      name: aero-forum
+  vehicle-dynamics:
+    name: vehicle-dynamics🪄
+    channels:
+    - key: vd-main
+      type: text
+      name: vd-main
+    - key: vd-forum
+      type: forum
+      name: vd-forum
+  driverless:
+    name: driverless🤖
+    channels:
+    - key: driverless-main
+      type: text
+      name: driverless-main
+    - key: driverless-forum
+      type: forum
+      name: driverless-forum
+  trackside:
+    name: trackside🏎️
+    channels:
+    - key: trackside-main
+      type: text
+      name: trackside-main
+    - key: trackside-forum
+      type: forum
+      name: trackside-forum
+  statics:
+    name: statics 📈
+    channels:
+    - key: statics-main
+      type: text
+      name: statics-main
+    - key: statics-forum
+      type: forum
+      name: statics-forum
+  voice-channels:
+    name: Voice channels
+    channels:
+    - key: general-2
+      type: voice
+      name: General
