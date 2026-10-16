@@ -490,7 +490,6 @@ guide:
     - { title: Read the rules, channel: rules, emoji: "📜", description: "Short, and they apply to everyone." }
     - { title: Check announcements, channel: announcements, emoji: "📣", description: "Team-wide news. Turn on notifications here." }
     - { title: Check the wiki, channel: wiki, emoji: "📚", description: "How the team works, and where things are." }
-    - { title: Pick your subteams, channel: engineering-main, emoji: "🏁", description: "Change them any time in Channels & Roles, at the top of the channel list." }
   resources:
     - { title: Rules, channel: rules, emoji: "📜", description: "How we work together here." }
     - { title: Wiki, channel: wiki, emoji: "📚", description: "Guides, processes and reference." }
@@ -542,7 +541,8 @@ automod:
   - key: block-invite-links
     name: Block Invite Links
     trigger: keyword
-    keywords: ["discord.gg/*", "discord.com/invite/*", "discordapp.com/invite/*"]
+    # A regex rather than keywords: keyword matching is word-based, URLs aren't.
+    regex: ['(?i)\b(?:discord(?:app)?\.com/invite|discord\.gg|dsc\.gg)/[a-z0-9-]+']
     actions:
       - block: "Invite links to other servers aren't allowed here. Ask a lead if it's for the team."
       - alert: moderator-only
