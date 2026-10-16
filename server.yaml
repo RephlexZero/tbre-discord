@@ -128,7 +128,7 @@ tag_sets:
     [Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, VD, Driverless, Trackside, Statics]
   staff:
     - { name: Discussion, emoji: "💬" }
-    - { name: Decision, emoji: "⚖️" }
+    - { name: Decision, emoji: "🎯" }
     - { name: Action, emoji: "📌" }
     - { name: Done, emoji: "✅" }
 
