@@ -1,0 +1,56 @@
+# Keeps the TBRe Discord server in sync with server.yaml.
+#
+# - Pull request: post the plan as a PR comment.
+# - Push to main: apply it, then commit the updated lockfile back.
+# - Daily: plan only; fails if someone changed the server by hand (drift).
+# - "Run workflow" on main: apply, same as a push.
+
+name: discord
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time: applies queue instead of racing.
+concurrency:
+  group: discord
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: RephlexZero/concord@v0
+        with:
+          command: plan
+          discord-token: ${{ secrets.DISCORD_TOKEN }}
+          fail-on-changes: ${{ github.event_name == 'schedule' }}
+
+  apply:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: discord
+    permissions:
+      contents: write
+    steps:
+      # The tip of main, so a queued run sees the lockfile the last one pushed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: RephlexZero/concord@v0
+        with:
+          command: apply
+          discord-token: ${{ secrets.DISCORD_TOKEN }}
