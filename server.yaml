@@ -274,10 +274,11 @@ categories:
         type: text
         name: off-topic
         topic: "Not about the car."
+      # A media channel (built for images and video). Replaces the old
+      # #gallery forum, which had no posts; delete that one after applying.
       - key: gallery
-        type: forum
+        type: media
         name: gallery
-        layout: gallery
         sort: created
         default_reaction: "🔥"
         tags:
@@ -538,6 +539,18 @@ automod:
     actions: [{ block: true }, { alert: moderator-only }]
     # Announcements full of links shouldn't be caught.
     exempt_roles: [Director, Mod, Lead]
+  # Checks names and bios when they join or change them. Discord has no
+  # preset list for profiles, so this is a short starter list: extend it.
+  - key: block-offensive-profiles
+    name: Block Offensive Profiles
+    trigger: member_profile
+    keywords: ["*fuck*", "*shit*", "*cunt*", "*bitch*", "*nazi*", "*hitler*", "*porn*", "*onlyfans*"]
+    allow: [scunthorpe]
+    actions:
+      # They can't chat or react until they change their name or bio.
+      - block_interactions: true
+      - alert: moderator-only
+    exempt_roles: [Director, Mod]
   - key: block-invite-links
     name: Block Invite Links
     trigger: keyword
