@@ -274,11 +274,13 @@ categories:
         type: text
         name: off-topic
         topic: "Not about the car."
-      # A media channel (built for images and video). Replaces the old
-      # #gallery forum, which had no posts; delete that one after applying.
+      # A forum in gallery layout. (Discord doesn't allow media channels on
+      # this server: creating one fails with "Cannot execute action on this
+      # channel type".)
       - key: gallery
-        type: media
+        type: forum
         name: gallery
+        layout: gallery
         sort: created
         default_reaction: "🔥"
         tags:
