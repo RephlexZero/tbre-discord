@@ -284,5 +284,41 @@
     "wiki/Onboarding": "1560762894159970341",
     "wiki/Process": "1560762894159970339",
     "wiki/Reference": "1560762894159970340"
+  },
+  "onboarding": {
+    "subteams": "1549743668196282512",
+    "subteams/aero": "1549743668305338440",
+    "subteams/chassis": "1549744225061572613",
+    "subteams/controls-and-software": "1549743668305338438",
+    "subteams/driverless": "1550238875971227795",
+    "subteams/electronics": "1549743668196282517",
+    "subteams/inboard-mech": "1549743668196282516",
+    "subteams/outboard-mech": "1549743668196282515",
+    "subteams/powertrain": "1549743668305338439",
+    "subteams/statics": "1560619683630030973",
+    "subteams/systems": "1560619683630030972",
+    "subteams/trackside": "1550236052265111576",
+    "subteams/vehicle-dynamics": "1549744225061572612",
+    "which-course-are-you-on": "1549728288552001608",
+    "which-course-are-you-on/chemistry": "1549728288606396529",
+    "which-course-are-you-on/cs": "1549728288552001614",
+    "which-course-are-you-on/cse": "1549728288552001615",
+    "which-course-are-you-on/eee": "1549728288552001612",
+    "which-course-are-you-on/ime": "1549728288552001613",
+    "which-course-are-you-on/management": "1549728288606396528",
+    "which-course-are-you-on/mech": "1549728288552001611",
+    "which-course-are-you-on/robotics": "1549728288606396527",
+    "which-year-are-you-in": "1549732633825640562",
+    "which-year-are-you-in/1st-year": "1549732633825640565",
+    "which-year-are-you-in/2nd-year": "1549732633825640566",
+    "which-year-are-you-in/3rd-year": "1549732633888428032",
+    "which-year-are-you-in/4th-year": "1549732633888428033",
+    "which-year-are-you-in/alumni": "1549732633888428034",
+    "which-year-are-you-in/on-placement": "1549732633825640567"
+  },
+  "automod": {
+    "block-commonly-flagged-words": "1549710330169528441",
+    "block-mention-spam": "1549708835432964106",
+    "block-suspected-spam-content": "1549710348389589052"
   }
 }
