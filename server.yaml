@@ -190,6 +190,14 @@ templates:
   # One per subteam: a chat channel and a forum for anything that needs an
   # answer or a record.
   subteam:
+    # Picking the subteam in onboarding gives its role and shows its
+    # category; everyone else can still browse it.
+    onboarding_option:
+      prompt: subteams
+      title: "{team}"
+      emoji: "{emoji}"
+      roles: ["{team}"]
+      channels: ["{key}"]
     channels:
       - key: main
         type: text
@@ -266,10 +274,11 @@ categories:
         type: text
         name: off-topic
         topic: "Not about the car."
+      # A media channel (built for images and video). Replaces the old
+      # #gallery forum, which had no posts; delete that one after applying.
       - key: gallery
-        type: forum
+        type: media
         name: gallery
-        layout: gallery
         sort: created
         default_reaction: "🔥"
         tags:
@@ -359,47 +368,47 @@ categories:
   mech-inboard:
     template: subteam
     name: "mech-inboard 🔩"
-    vars: { slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
+    vars: { emoji: "🔩", slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
   mech-outboard:
     template: subteam
     name: "mech-outboard 🛞"
-    vars: { slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
+    vars: { emoji: "🛞", slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
   powertrain:
     template: subteam
     name: "powertrain ⚙️"
-    vars: { slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
+    vars: { emoji: "⚙️", slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
   elec:
     template: subteam
     name: "elec ⚡"
-    vars: { slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
+    vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
     name: "systems 🧩"
-    vars: { slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
+    vars: { emoji: "🧩", slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
     template: subteam
     name: "controls 💻"
-    vars: { slug: controls, team: Controls and Software, subsystems: [VCU, Torque Vectoring, Telemetry, Firmware] }
+    vars: { emoji: "💻", slug: controls, team: Controls and Software, subsystems: [VCU, Torque Vectoring, Telemetry, Firmware] }
   aero:
     template: subteam
     name: "aero 🌬️"
-    vars: { slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
+    vars: { emoji: "🌬️", slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
-    vars: { slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
+    vars: { emoji: "🪄", slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
   driverless:
     template: subteam
     name: "driverless 🤖"
-    vars: { slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
+    vars: { emoji: "🤖", slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
   trackside:
     template: subteam
     name: "trackside 🏎️"
-    vars: { slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
+    vars: { emoji: "🏎️", slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
   statics:
     template: subteam
     name: "statics 📈"
-    vars: { slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
+    vars: { emoji: "📈", slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
 
   voice:
     name: "voice 🔊"
@@ -407,3 +416,147 @@ categories:
       - { key: voice-lounge, type: voice, name: Lounge }
       - { key: voice-meeting-1, type: voice, name: Meeting Room 1 }
       - { key: voice-meeting-2, type: voice, name: Meeting Room 2 }
+
+# Server-wide settings. Unlike the rest of this file, a setting left out
+# here is left alone, not reset.
+server:
+  # Joining already needs a director to approve the join form (full name and
+  # university username), so the verification level only has to stop
+  # throwaway accounts: a verified email and a Discord account older than
+  # 5 minutes. `highest` (a verified phone number) kept out students who
+  # won't give Discord their number, and added nothing the approval doesn't.
+  verification_level: medium
+  # New members hear about mentions only; announcements tell people to turn
+  # on notifications there.
+  default_notifications: mentions
+  content_filter: everyone
+  system_channel: general
+  rules_channel: rules
+  updates_channel: moderator-only
+  safety_alerts_channel: moderator-only
+
+# Onboarding: what new members are asked after they're approved.
+onboarding:
+  mode: advanced
+  # Everyone's essentials. Subteam categories are opt-in: picking a subteam
+  # below shows its category, so the channel list stays short. Anyone can
+  # still browse to any subteam.
+  default_channels:
+    - rules
+    - announcements
+    - wiki
+    - introductions
+    - community # general, off-topic, gallery
+    - engineering # engineering-main, interfaces, design-reviews
+    - voice
+  prompts:
+    - title: Which course are you on?
+      single: true
+      options:
+        - { title: Mech, emoji: "⚙️", roles: [MECH] }
+        - { title: EEE, emoji: "🛰️", roles: [EEE] }
+        - { title: IME, emoji: "🧲", roles: [IME] }
+        - { title: CS, emoji: "💻", roles: [COMP] }
+        - { title: CSE, emoji: "🖥️", roles: [CSE] }
+        - { title: Robotics, emoji: "🦾", roles: [ROBO] }
+        - { title: Management, emoji: "🤑", roles: [BOPS] }
+        - { title: Chemistry, emoji: "🧪", roles: [CHEM] }
+    - title: Which year are you in?
+      single: true
+      options:
+        - { title: 1st Year, emoji: "🐤", roles: [1st Year] }
+        - { title: 2nd Year, emoji: "😺", roles: [2nd Year] }
+        - { title: On Placement, emoji: "🫂", roles: [On Placement] }
+        - { title: 3rd Year, emoji: "🥀", roles: [3rd Year] }
+        - { title: 4th Year, emoji: "🥶", roles: [4th Year] }
+        - { title: Alumni, emoji: "👴", roles: [Alumni] }
+    - key: subteams
+      title: Which subteams are you on?
+      required: true
+      options:
+        # Chassis has a role but no category of its own. Every subteam
+        # with a category adds itself after this (templates.subteam).
+        - { title: Chassis, emoji: "🛁", roles: [Chassis] }
+
+# The Server Guide new members land on.
+guide:
+  welcome:
+    message: >-
+      Hello and welcome [@username], it's a pleasure to have you! Please message me
+      or any admin if you are unsure where you belong, have any questions or need help.
+      There are no stupid questions. This works best if everyone feels at home.
+    authors: ["216185360974086155"]
+  actions:
+    - { title: Introduce yourself, channel: introductions, type: chat, emoji: "👋", description: "Your name, course, year and subteam." }
+    - { title: Read the rules, channel: rules, emoji: "📜", description: "Short, and they apply to everyone." }
+    - { title: Check announcements, channel: announcements, emoji: "📣", description: "Team-wide news. Turn on notifications here." }
+    - { title: Check the wiki, channel: wiki, emoji: "📚", description: "How the team works, and where things are." }
+  resources:
+    - { title: Rules, channel: rules, emoji: "📜", description: "How we work together here." }
+    - { title: Wiki, channel: wiki, emoji: "📚", description: "Guides, processes and reference." }
+    - { title: Interfaces, channel: interfaces, emoji: "🤝", description: "What each pair of subteams has agreed." }
+    - { title: Design reviews, channel: design-reviews, emoji: "📐", description: "Ask for a review, or see what's been approved." }
+    - { title: Gallery, channel: gallery, emoji: "📸", description: "Photos of the car, workshop and team." }
+
+# The form people fill in to join; a director approves each one.
+join_questions:
+  # DRAFT: rules for the team to review before this is applied.
+  rules:
+    - Be respectful. Criticise designs, not people; no harassment or discrimination.
+    - Keep team information inside the team. Ask a lead before sharing CAD, data or sponsor details anywhere else.
+    - Use your real name as your server nickname.
+    - Put things in the right place. Subteam chat goes in its category; questions, issues and orders are forum posts.
+    - Discord doesn't replace safety sign-off. Workshop, HV and track rules always apply.
+    - No spam, advertising or invite links to other servers.
+    - Follow the University's student regulations and Discord's Terms of Service.
+  questions:
+    - label: What is your full name?
+    - label: What is your university username?
+    - label: Which subteam are you joining?
+      required: false
+      placeholder: "e.g. Aero, or not sure yet"
+
+# AutoMod. Rules are matched to Discord's by name, so keep the names.
+automod:
+  - key: block-mention-spam
+    name: Block Mention Spam
+    trigger: mention_spam
+    mention_limit: 20
+    raid_protection: true
+    actions: [{ block: true }, { alert: moderator-only }]
+    # Staff tag many people when handing out work.
+    exempt_roles: [Director, Mod, Lead]
+  - key: block-commonly-flagged-words
+    name: Block Commonly Flagged Words
+    trigger: keyword_preset
+    presets: [profanity, sexual_content, slurs]
+    actions: [{ block: true }, { alert: moderator-only }]
+    # Applies to everyone; mods can quote reports in moderator-only.
+    exempt_channels: [moderator-only]
+  - key: block-suspected-spam-content
+    name: Block Suspected Spam Content
+    trigger: spam
+    actions: [{ block: true }, { alert: moderator-only }]
+    # Announcements full of links shouldn't be caught.
+    exempt_roles: [Director, Mod, Lead]
+  # Checks names and bios when they join or change them. Discord has no
+  # preset list for profiles, so this is a short starter list: extend it.
+  - key: block-offensive-profiles
+    name: Block Offensive Profiles
+    trigger: member_profile
+    keywords: ["*fuck*", "*shit*", "*cunt*", "*bitch*", "*nazi*", "*hitler*", "*porn*", "*onlyfans*"]
+    allow: [scunthorpe]
+    actions:
+      # They can't chat or react until they change their name or bio.
+      - block_interactions: true
+      - alert: moderator-only
+    exempt_roles: [Director, Mod]
+  - key: block-invite-links
+    name: Block Invite Links
+    trigger: keyword
+    # A regex rather than keywords: keyword matching is word-based, URLs aren't.
+    regex: ['(?i)\b(?:discord(?:app)?\.com/invite|discord\.gg|dsc\.gg)/[a-z0-9-]+']
+    actions:
+      - block: "Invite links to other servers aren't allowed here. Ask a lead if it's for the team."
+      - alert: moderator-only
+    exempt_roles: [Director, Mod, Lead]
