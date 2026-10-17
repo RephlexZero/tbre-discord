@@ -54,6 +54,7 @@
     "elec.main": "1532305912977424394",
     "engineering": "1560762089193209906",
     "engineering-main": "1560762095614697643",
+    "gallery": "1560808808786165860",
     "general": "1532118943400202352",
     "interfaces": "1560762096998682639",
     "introductions": "1549729495194538075",
@@ -167,6 +168,10 @@
     "elec.forum/Question": "1560762908546437134",
     "elec.forum/Resolved": "1560762908550373508",
     "elec.forum/Testing": "1560762908546437136",
+    "gallery/Events": "1560808808786165863",
+    "gallery/Social": "1560808808786165864",
+    "gallery/Testing": "1560808808786165862",
+    "gallery/Workshop": "1560808808786165861",
     "interfaces/Aero": "1560762097170653335",
     "interfaces/Agreed": "1560762097170653340",
     "interfaces/Controls": "1560762097170653334",
@@ -318,7 +323,9 @@
   },
   "automod": {
     "block-commonly-flagged-words": "1549710330169528441",
+    "block-invite-links": "1560808815455371356",
     "block-mention-spam": "1549708835432964106",
+    "block-offensive-profiles": "1560808813936902197",
     "block-suspected-spam-content": "1549710348389589052"
   }
 }
