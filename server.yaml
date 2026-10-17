@@ -480,7 +480,12 @@ onboarding:
         # with a category adds itself after this (templates.subteam).
         - { title: Chassis, emoji: "🛁", roles: [Chassis] }
 
-# The Server Guide new members land on.
+# The Server Guide new members land on. Check-only: Discord doesn't let bots
+# edit it, so the plan warns when it differs; change it in Server Settings →
+# Onboarding → Server Guide. The editor sets a to-do's title, channel and
+# completion only (no description or emoji), and adds "Read the rules" by
+# itself. No resource pages: they hide their channels from the channel list
+# and are meant for read-only channels.
 guide:
   welcome:
     message: >-
@@ -489,16 +494,9 @@ guide:
       There are no stupid questions. This works best if everyone feels at home.
     authors: ["216185360974086155"]
   actions:
-    - { title: Introduce yourself, channel: introductions, type: chat, emoji: "👋", description: "Your name, course, year and subteam." }
-    - { title: Read the rules, channel: rules, emoji: "📜", description: "Short, and they apply to everyone." }
-    - { title: Check announcements, channel: announcements, emoji: "📣", description: "Team-wide news. Turn on notifications here." }
-    - { title: Check the wiki, channel: wiki, emoji: "📚", description: "How the team works, and where things are." }
-  resources:
-    - { title: Rules, channel: rules, emoji: "📜", description: "How we work together here." }
-    - { title: Wiki, channel: wiki, emoji: "📚", description: "Guides, processes and reference." }
-    - { title: Interfaces, channel: interfaces, emoji: "🤝", description: "What each pair of subteams has agreed." }
-    - { title: Design reviews, channel: design-reviews, emoji: "📐", description: "Ask for a review, or see what's been approved." }
-    - { title: Gallery, channel: gallery, emoji: "📸", description: "Photos of the car, workshop and team." }
+    - { title: Introduce yourself, channel: introductions, type: chat }
+    - { title: Check announcements, channel: announcements }
+    - { title: Check the wiki, channel: wiki }
 
 # The form people fill in to join; a director approves each one.
 join_questions:
