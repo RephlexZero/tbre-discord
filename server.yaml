@@ -15,11 +15,10 @@
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
 #
-# Software only, for now: every category and channel but controls is
-# hidden (`private: [Director]  # hidden: software only`), so members see
-# rules and controls, and history is kept. To bring them back, revert the
-# commit that added those lines; the branch `archive/full-server` has the
-# server as it was.
+# Software only, for now: the subteam categories other than controls are
+# hidden (`private: [Director] # hidden: software only`); everything shared
+# stays. History is kept. To bring them back, delete those lines; the branch
+# `archive/full-server` has the server as it was.
 
 guild_id: "1532118942154232083"
 concord:
@@ -236,7 +235,6 @@ channels:
     type: announcement
     name: announcements
     topic: "Team-wide news from leads and directors. Turn on notifications."
-    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [SEND_MESSAGES, CREATE_PUBLIC_THREADS, CREATE_PRIVATE_THREADS] }
       Lead: { allow: [SEND_MESSAGES, MENTION_EVERYONE, PIN_MESSAGES] }
@@ -256,7 +254,6 @@ channels:
       The team's long-lived knowledge. One post per topic; keep the first
       message up to date instead of adding corrections below it.
       Leads and directors create posts; everyone can reply with questions.
-    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [CREATE_POSTS] }
       Lead: { allow: [CREATE_POSTS] }
@@ -265,7 +262,6 @@ channels:
     type: text
     name: introductions
     topic: "New here? Say hi: your name, course, year and subteam."
-    private: [Director] # hidden: software only
   - key: moderator-only
     type: text
     name: moderator-only
@@ -275,7 +271,6 @@ channels:
 categories:
   community:
     name: "general 💬"
-    private: [Director] # hidden: software only
     channels:
       - key: general
         type: text
@@ -321,7 +316,7 @@ categories:
 
   leads:
     name: "leads 🧭"
-    private: [Director] # hidden: software only (was [Lead, Director])
+    private: [Lead, Director]
     channels:
       - key: leads-general
         type: text
@@ -339,7 +334,6 @@ categories:
 
   engineering:
     name: "engineering 🏁"
-    private: [Director] # hidden: software only
     channels:
       - key: engineering-main
         type: text
@@ -436,7 +430,6 @@ categories:
 
   voice:
     name: "voice 🔊"
-    private: [Director] # hidden: software only
     channels:
       - { key: voice-lounge, type: voice, name: Lounge }
       - { key: voice-meeting-1, type: voice, name: Meeting Room 1 }
@@ -455,25 +448,25 @@ server:
   # on notifications there.
   default_notifications: mentions
   content_filter: everyone
-  # Software only: was general, which is hidden.
-  system_channel: controls.main
+  system_channel: general
   rules_channel: rules
   updates_channel: moderator-only
   safety_alerts_channel: moderator-only
 
 # Onboarding: what new members are asked after they're approved.
 onboarding:
-  # Software only: off, since Discord needs 7 default channels everyone can
-  # see and only rules and controls are left. Bring back the default
-  # channels below (see archive/full-server) when turning it back on.
-  enabled: false
   mode: advanced
   # Everyone's essentials. Subteam categories are opt-in: picking a subteam
   # below shows its category, so the channel list stays short. Anyone can
   # still browse to any subteam.
   default_channels:
     - rules
-    - controls
+    - announcements
+    - wiki
+    - introductions
+    - community # general, off-topic, gallery
+    - engineering # engineering-main, interfaces, design-reviews
+    - voice
   prompts:
     - title: Which course are you on?
       single: true
@@ -503,7 +496,12 @@ onboarding:
         # with a category adds itself after this (templates.subteam).
         - { title: Chassis, emoji: "🛁", roles: [Chassis] }
 
-# The Server Guide new members land on.
+# The Server Guide new members land on. Check-only: Discord doesn't let bots
+# edit it, so the plan warns when it differs; change it in Server Settings →
+# Onboarding → Server Guide. The editor sets a to-do's title, channel and
+# completion only (no description or emoji), and adds "Read the rules" by
+# itself. No resource pages: they hide their channels from the channel list
+# and are meant for read-only channels.
 guide:
   welcome:
     message: >-
@@ -511,15 +509,10 @@ guide:
       or any admin if you are unsure where you belong, have any questions or need help.
       There are no stupid questions. This works best if everyone feels at home.
     authors: ["216185360974086155"]
-  # Software only: just rules and controls (archive/full-server has the
-  # full guide). Discord needs at least 3 to-dos.
   actions:
-    - { title: Read the rules, channel: rules, emoji: "📜", description: "Short, and they apply to everyone." }
-    - { title: Introduce yourself, channel: controls.main, type: chat, emoji: "👋", description: "Your name, course and year." }
-    - { title: Check the forum, channel: controls.forum, emoji: "💻", description: "Questions, issues and tests: one post each." }
-  resources:
-    - { title: Rules, channel: rules, emoji: "📜", description: "How we work together here." }
-    - { title: Controls forum, channel: controls.forum, emoji: "💻", description: "Questions, issues, tests and how-tos." }
+    - { title: Introduce yourself, channel: introductions, type: chat }
+    - { title: Check announcements, channel: announcements }
+    - { title: Check the wiki, channel: wiki }
 
 # The form people fill in to join; a director approves each one.
 join_questions:
