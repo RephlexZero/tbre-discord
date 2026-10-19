@@ -14,6 +14,12 @@
 # - Every text channel has a topic and every forum has guidelines and tags.
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
+#
+# Software only, for now: every category and channel but controls is
+# hidden (`private: [Director]  # hidden: software only`), so members see
+# rules and controls, and history is kept. To bring them back, revert the
+# commit that added those lines; the branch `archive/full-server` has the
+# server as it was.
 
 guild_id: "1532118942154232083"
 concord:
@@ -229,6 +235,7 @@ channels:
     type: announcement
     name: announcements
     topic: "Team-wide news from leads and directors. Turn on notifications."
+    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [SEND_MESSAGES, CREATE_PUBLIC_THREADS, CREATE_PRIVATE_THREADS] }
       Lead: { allow: [SEND_MESSAGES, MENTION_EVERYONE, PIN_MESSAGES] }
@@ -248,6 +255,7 @@ channels:
       The team's long-lived knowledge. One post per topic; keep the first
       message up to date instead of adding corrections below it.
       Leads and directors create posts; everyone can reply with questions.
+    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [CREATE_POSTS] }
       Lead: { allow: [CREATE_POSTS] }
@@ -256,6 +264,7 @@ channels:
     type: text
     name: introductions
     topic: "New here? Say hi: your name, course, year and subteam."
+    private: [Director] # hidden: software only
   - key: moderator-only
     type: text
     name: moderator-only
@@ -265,6 +274,7 @@ channels:
 categories:
   community:
     name: "general 💬"
+    private: [Director] # hidden: software only
     channels:
       - key: general
         type: text
@@ -310,7 +320,7 @@ categories:
 
   leads:
     name: "leads 🧭"
-    private: [Lead, Director]
+    private: [Director] # hidden: software only (was [Lead, Director])
     channels:
       - key: leads-general
         type: text
@@ -328,6 +338,7 @@ categories:
 
   engineering:
     name: "engineering 🏁"
+    private: [Director] # hidden: software only
     channels:
       - key: engineering-main
         type: text
@@ -370,22 +381,27 @@ categories:
   mech-inboard:
     template: subteam
     name: "mech-inboard 🔩"
+    private: [Director] # hidden: software only
     vars: { emoji: "🔩", slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
   mech-outboard:
     template: subteam
     name: "mech-outboard 🛞"
+    private: [Director] # hidden: software only
     vars: { emoji: "🛞", slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
   powertrain:
     template: subteam
     name: "powertrain ⚙️"
+    private: [Director] # hidden: software only
     vars: { emoji: "⚙️", slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
   elec:
     template: subteam
     name: "elec ⚡"
+    private: [Director] # hidden: software only
     vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
     name: "systems 🧩"
+    private: [Director] # hidden: software only
     vars: { emoji: "🧩", slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
     template: subteam
@@ -394,26 +410,32 @@ categories:
   aero:
     template: subteam
     name: "aero 🌬️"
+    private: [Director] # hidden: software only
     vars: { emoji: "🌬️", slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
+    private: [Director] # hidden: software only
     vars: { emoji: "🪄", slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
   driverless:
     template: subteam
     name: "driverless 🤖"
+    private: [Director] # hidden: software only
     vars: { emoji: "🤖", slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
   trackside:
     template: subteam
     name: "trackside 🏎️"
+    private: [Director] # hidden: software only
     vars: { emoji: "🏎️", slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
   statics:
     template: subteam
     name: "statics 📈"
+    private: [Director] # hidden: software only
     vars: { emoji: "📈", slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
 
   voice:
     name: "voice 🔊"
+    private: [Director] # hidden: software only
     channels:
       - { key: voice-lounge, type: voice, name: Lounge }
       - { key: voice-meeting-1, type: voice, name: Meeting Room 1 }
@@ -432,25 +454,25 @@ server:
   # on notifications there.
   default_notifications: mentions
   content_filter: everyone
-  system_channel: general
+  # Software only: was general, which is hidden.
+  system_channel: controls.main
   rules_channel: rules
   updates_channel: moderator-only
   safety_alerts_channel: moderator-only
 
 # Onboarding: what new members are asked after they're approved.
 onboarding:
+  # Software only: off, since Discord needs 7 default channels everyone can
+  # see and only rules and controls are left. Bring back the default
+  # channels below (see archive/full-server) when turning it back on.
+  enabled: false
   mode: advanced
   # Everyone's essentials. Subteam categories are opt-in: picking a subteam
   # below shows its category, so the channel list stays short. Anyone can
   # still browse to any subteam.
   default_channels:
     - rules
-    - announcements
-    - wiki
-    - introductions
-    - community # general, off-topic, gallery
-    - engineering # engineering-main, interfaces, design-reviews
-    - voice
+    - controls
   prompts:
     - title: Which course are you on?
       single: true
@@ -488,17 +510,15 @@ guide:
       or any admin if you are unsure where you belong, have any questions or need help.
       There are no stupid questions. This works best if everyone feels at home.
     authors: ["216185360974086155"]
+  # Software only: just rules and controls (archive/full-server has the
+  # full guide). Discord needs at least 3 to-dos.
   actions:
-    - { title: Introduce yourself, channel: introductions, type: chat, emoji: "👋", description: "Your name, course, year and subteam." }
     - { title: Read the rules, channel: rules, emoji: "📜", description: "Short, and they apply to everyone." }
-    - { title: Check announcements, channel: announcements, emoji: "📣", description: "Team-wide news. Turn on notifications here." }
-    - { title: Check the wiki, channel: wiki, emoji: "📚", description: "How the team works, and where things are." }
+    - { title: Introduce yourself, channel: controls.main, type: chat, emoji: "👋", description: "Your name, course and year." }
+    - { title: Check the forum, channel: controls.forum, emoji: "💻", description: "Questions, issues and tests: one post each." }
   resources:
     - { title: Rules, channel: rules, emoji: "📜", description: "How we work together here." }
-    - { title: Wiki, channel: wiki, emoji: "📚", description: "Guides, processes and reference." }
-    - { title: Interfaces, channel: interfaces, emoji: "🤝", description: "What each pair of subteams has agreed." }
-    - { title: Design reviews, channel: design-reviews, emoji: "📐", description: "Ask for a review, or see what's been approved." }
-    - { title: Gallery, channel: gallery, emoji: "📸", description: "Photos of the car, workshop and team." }
+    - { title: Controls forum, channel: controls.forum, emoji: "💻", description: "Questions, issues, tests and how-tos." }
 
 # The form people fill in to join; a director approves each one.
 join_questions:
