@@ -236,6 +236,7 @@ channels:
     type: announcement
     name: announcements
     topic: "Team-wide news from leads and directors. Turn on notifications."
+    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [SEND_MESSAGES, CREATE_PUBLIC_THREADS, CREATE_PRIVATE_THREADS] }
       Lead: { allow: [SEND_MESSAGES, MENTION_EVERYONE, PIN_MESSAGES] }
@@ -255,6 +256,7 @@ channels:
       The team's long-lived knowledge. One post per topic; keep the first
       message up to date instead of adding corrections below it.
       Leads and directors create posts; everyone can reply with questions.
+    private: [Director] # hidden: software only
     overrides:
       "@everyone": { deny: [CREATE_POSTS] }
       Lead: { allow: [CREATE_POSTS] }
@@ -263,6 +265,7 @@ channels:
     type: text
     name: introductions
     topic: "New here? Say hi: your name, course, year and subteam."
+    private: [Director] # hidden: software only
   - key: moderator-only
     type: text
     name: moderator-only
@@ -272,6 +275,7 @@ channels:
 categories:
   community:
     name: "general 💬"
+    private: [Director] # hidden: software only
     channels:
       - key: general
         type: text
@@ -317,7 +321,7 @@ categories:
 
   leads:
     name: "leads 🧭"
-    private: [Lead, Director]
+    private: [Director] # hidden: software only (was [Lead, Director])
     channels:
       - key: leads-general
         type: text
@@ -335,6 +339,7 @@ categories:
 
   engineering:
     name: "engineering 🏁"
+    private: [Director] # hidden: software only
     channels:
       - key: engineering-main
         type: text
@@ -377,22 +382,27 @@ categories:
   mech-inboard:
     template: subteam
     name: "mech-inboard 🔩"
+    private: [Director] # hidden: software only
     vars: { emoji: "🔩", slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
   mech-outboard:
     template: subteam
     name: "mech-outboard 🛞"
+    private: [Director] # hidden: software only
     vars: { emoji: "🛞", slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
   powertrain:
     template: subteam
     name: "powertrain ⚙️"
+    private: [Director] # hidden: software only
     vars: { emoji: "⚙️", slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
   elec:
     template: subteam
     name: "elec ⚡"
+    private: [Director] # hidden: software only
     vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
     name: "systems 🧩"
+    private: [Director] # hidden: software only
     vars: { emoji: "🧩", slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
     template: subteam
@@ -401,26 +411,32 @@ categories:
   aero:
     template: subteam
     name: "aero 🌬️"
+    private: [Director] # hidden: software only
     vars: { emoji: "🌬️", slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
+    private: [Director] # hidden: software only
     vars: { emoji: "🪄", slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
   driverless:
     template: subteam
     name: "driverless 🤖"
+    private: [Director] # hidden: software only
     vars: { emoji: "🤖", slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
   trackside:
     template: subteam
     name: "trackside 🏎️"
+    private: [Director] # hidden: software only
     vars: { emoji: "🏎️", slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
   statics:
     template: subteam
     name: "statics 📈"
+    private: [Director] # hidden: software only
     vars: { emoji: "📈", slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
 
   voice:
     name: "voice 🔊"
+    private: [Director] # hidden: software only
     channels:
       - { key: voice-lounge, type: voice, name: Lounge }
       - { key: voice-meeting-1, type: voice, name: Meeting Room 1 }
