@@ -203,7 +203,8 @@ templates:
       title: "{team}"
       emoji: "{emoji}"
       roles: ["{team}"]
-      channels: ["{key}"]
+      # No channels: Discord refuses to hide a channel onboarding points at,
+      # and the role already shows its category.
     channels:
       - key: main
         type: text
