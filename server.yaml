@@ -129,6 +129,7 @@ roles: # highest first
   - { key: robo, name: ROBO }
   - { key: bops, name: BOPS }
   - { key: chem, name: CHEM }
+  - { key: math, name: MATH }
   - { key: 4th-year, name: 4th Year }
   - { key: 3rd-year, name: 3rd Year }
   - { key: on-placement, name: On Placement }
@@ -208,7 +209,8 @@ templates:
       - key: main
         type: text
         name: "{slug}-main"
-        topic: "Day-to-day chat for {team}. Questions, issues and orders go in #{slug}-forum so they don't get lost."
+        # {forum} is a link to the forum: <#id>, from concord.lock.json.
+        topic: "Day-to-day chat for {team}. Questions, issues and orders go in {forum} so they don't get lost."
       - key: forum
         type: forum
         name: "{slug}-forum"
@@ -377,55 +379,55 @@ categories:
     template: subteam
     name: "mech-inboard 🔩"
     private: [Director] # hidden: software only
-    vars: { emoji: "🔩", slug: inboard, team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
+    vars: { emoji: "🔩", slug: inboard, forum: "<#1549718444101083146>", team: Inboard Mech, subsystems: [Chassis, Pedal Box, Steering, Seat, Firewall] }
   mech-outboard:
     template: subteam
     name: "mech-outboard 🛞"
     private: [Director] # hidden: software only
-    vars: { emoji: "🛞", slug: outboard, team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
+    vars: { emoji: "🛞", slug: outboard, forum: "<#1549721977433104434>", team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
   powertrain:
     template: subteam
     name: "powertrain ⚙️"
     private: [Director] # hidden: software only
-    vars: { emoji: "⚙️", slug: powertrain, team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
+    vars: { emoji: "⚙️", slug: powertrain, forum: "<#1532304729735041105>", team: Powertrain, subsystems: [Motor, Inverter, Gearbox, Cooling, Driveshafts] }
   elec:
     template: subteam
     name: "elec ⚡"
     private: [Director] # hidden: software only
-    vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
+    vars: { emoji: "⚡", slug: elec, forum: "<#1532119592225214565>", team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
     name: "systems 🧩"
-    vars: { emoji: "🧩", slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
+    vars: { emoji: "🧩", slug: systems, forum: "<#1560608240495104110>", team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
     template: subteam
     name: "controls 💻"
-    vars: { emoji: "💻", slug: controls, team: Controls and Software, subsystems: [VCU, PBX, VSE, FAST, TCR, SAS, BMU, DCDC, SIL] }
+    vars: { emoji: "💻", slug: controls, forum: "<#1560610758155436114>", team: Controls and Software, subsystems: [VCU, PBX, VSE, FAST, TCR, SAS, BMU, DCDC, SIL] }
   aero:
     template: subteam
     name: "aero 🌬️"
     private: [Director] # hidden: software only
-    vars: { emoji: "🌬️", slug: aero, team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
+    vars: { emoji: "🌬️", slug: aero, forum: "<#1549722182354079819>", team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
     private: [Director] # hidden: software only
-    vars: { emoji: "🪄", slug: vd, team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
+    vars: { emoji: "🪄", slug: vd, forum: "<#1549722382980227072>", team: Vehicle Dynamics, subsystems: [Kinematics, Tyres, Sim, Setup] }
   driverless:
     template: subteam
     name: "driverless 🤖"
     private: [Director] # hidden: software only
-    vars: { emoji: "🤖", slug: driverless, team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
+    vars: { emoji: "🤖", slug: driverless, forum: "<#1550239127906025743>", team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
   trackside:
     template: subteam
     name: "trackside 🏎️"
     private: [Director] # hidden: software only
-    vars: { emoji: "🏎️", slug: trackside, team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
+    vars: { emoji: "🏎️", slug: trackside, forum: "<#1550239537186345010>", team: Trackside, subsystems: [Logistics, Spares, Setup Sheets, Data, Safety] }
   statics:
     template: subteam
     name: "statics 📈"
     private: [Director] # hidden: software only
-    vars: { emoji: "📈", slug: statics, team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
+    vars: { emoji: "📈", slug: statics, forum: "<#1560617579477868664>", team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
 
   voice:
     name: "voice 🔊"
@@ -455,9 +457,9 @@ server:
 # Onboarding: what new members are asked after they're approved.
 onboarding:
   mode: advanced
-  # Everyone's essentials. Subteam categories are opt-in: picking a subteam
-  # below shows its category, so the channel list stays short. Anyone can
-  # still browse to any subteam.
+  # Every category everyone can see, so nothing is hidden from new members
+  # by default (private categories can't be defaults; add a subteam here
+  # when it is un-hidden). Picking a subteam below also shows its category.
   default_channels:
     - rules
     - announcements
@@ -465,7 +467,8 @@ onboarding:
     - introductions
     - community # general, off-topic, gallery
     - engineering # engineering-main, interfaces, design-reviews
-    - controls # everyone here is software for now
+    - controls
+    - systems
     - voice
   prompts:
     - title: Which course are you on?
@@ -479,6 +482,7 @@ onboarding:
         - { title: Robotics, emoji: "🦾", roles: [ROBO] }
         - { title: Management, emoji: "🤑", roles: [BOPS] }
         - { title: Chemistry, emoji: "🧪", roles: [CHEM] }
+        - { title: Maths, emoji: "📐", roles: [MATH] }
     - title: Which year are you in?
       single: true
       options:
