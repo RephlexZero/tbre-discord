@@ -385,6 +385,13 @@ categories:
     name: "mech-outboard 🛞"
     private: [Director] # hidden: software only
     vars: { emoji: "🛞", slug: outboard, forum: "<#1549721977433104434>", team: Outboard Mech, subsystems: [Uprights, Hubs, Wishbones, Brakes, Wheels] }
+  chassis:
+    template: subteam
+    name: "chassis 🛁"
+    private: [Director] # hidden: software only
+    # New forum: no ID yet, so its topic names it as text. Swap in
+    # "<#id>" from concord.lock.json after the first apply.
+    vars: { emoji: "🛁", slug: chassis, forum: "#chassis-forum", team: Chassis, subsystems: [Frame, Impact Attenuator, Anti-Intrusion, Mounts, Jigs] }
   powertrain:
     template: subteam
     name: "powertrain ⚙️"
@@ -495,10 +502,8 @@ onboarding:
     - key: subteams
       title: Which subteams are you on?
       required: true
-      options:
-        # Chassis has a role but no category of its own. Every subteam
-        # with a category adds itself after this (templates.subteam).
-        - { title: Chassis, emoji: "🛁", roles: [Chassis] }
+      # Every subteam category adds itself here (templates.subteam).
+      options: []
 
 # The Server Guide new members land on. Check-only: Discord doesn't let bots
 # edit it, so the plan warns when it differs; change it in Server Settings →
