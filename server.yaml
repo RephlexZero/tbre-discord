@@ -15,9 +15,9 @@
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
 #
-# Software and elec only, for now: the subteam categories other than
-# controls, elec and systems are hidden (`private: [Director] # hidden: software only`); everything shared
-# stays. History is kept. To bring them back, delete those lines; the branch
+# Software and systems only, for now: the subteam categories other than
+# controls and systems are hidden (`private: [Director] # hidden: software
+# only`); everything shared stays. History is kept. To bring them back, delete those lines; the branch
 # `archive/full-server` has the server as it was.
 
 guild_id: "1532118942154232083"
@@ -391,6 +391,7 @@ categories:
   elec:
     template: subteam
     name: "elec ⚡"
+    private: [Director] # hidden: software only
     vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
