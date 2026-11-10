@@ -15,8 +15,8 @@
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
 #
-# Software only, for now: the subteam categories other than controls are
-# hidden (`private: [Director] # hidden: software only`); everything shared
+# Software and elec only, for now: the subteam categories other than
+# controls, elec and systems are hidden (`private: [Director] # hidden: software only`); everything shared
 # stays. History is kept. To bring them back, delete those lines; the branch
 # `archive/full-server` has the server as it was.
 
@@ -391,12 +391,10 @@ categories:
   elec:
     template: subteam
     name: "elec ⚡"
-    private: [Director] # hidden: software only
     vars: { emoji: "⚡", slug: elec, team: Electronics, subsystems: [Accumulator, BMS, LV Harness, HV Harness, PCBs] }
   systems:
     template: subteam
     name: "systems 🧩"
-    private: [Director] # hidden: software only
     vars: { emoji: "🧩", slug: systems, team: Systems, subsystems: [Requirements, Integration, Validation, Docs] }
   controls:
     template: subteam
