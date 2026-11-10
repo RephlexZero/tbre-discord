@@ -127,9 +127,9 @@ roles: # highest first
   - { key: cse, name: CSE }
   - { key: comp, name: COMP }
   - { key: robo, name: ROBO }
+  - { key: math, name: MATH }
   - { key: bops, name: BOPS }
   - { key: chem, name: CHEM }
-  - { key: math, name: MATH }
   - { key: 4th-year, name: 4th Year }
   - { key: 3rd-year, name: 3rd Year }
   - { key: on-placement, name: On Placement }
