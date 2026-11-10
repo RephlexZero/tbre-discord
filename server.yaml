@@ -400,7 +400,7 @@ categories:
   controls:
     template: subteam
     name: "controls 💻"
-    vars: { emoji: "💻", slug: controls, team: Controls and Software, subsystems: [VCU, Torque Vectoring, Telemetry, Firmware] }
+    vars: { emoji: "💻", slug: controls, team: Controls and Software, subsystems: [VCU, PBX, VSE, FAST, TCR, SAS, BMU, DCDC, SIL] }
   aero:
     template: subteam
     name: "aero 🌬️"
@@ -465,6 +465,7 @@ onboarding:
     - introductions
     - community # general, off-topic, gallery
     - engineering # engineering-main, interfaces, design-reviews
+    - controls # everyone here is software for now
     - voice
   prompts:
     - title: Which course are you on?
