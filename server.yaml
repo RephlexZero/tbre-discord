@@ -511,6 +511,9 @@ onboarding:
     - key: subteams
       title: Which subteams are you on?
       required: true
+      # A dropdown: Discord caps multiple-choice prompts at 12 options, and
+      # there are 13 subteams.
+      type: dropdown
       # Every subteam category adds itself here (templates.subteam).
       options: []
 
