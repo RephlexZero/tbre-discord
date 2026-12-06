@@ -420,9 +420,7 @@ categories:
   cooling:
     template: subteam
     name: "cooling ❄️"
-    # New forum: no ID yet, so its topic names it as text. Swap in
-    # "<#id>" from concord.lock.json after the first apply.
-    vars: { emoji: "❄️", slug: cooling, forum: "#cooling-forum", team: Cooling, subsystems: [Radiators, Pumps, Fans, Pipework, Thermal Sim] }
+    vars: { emoji: "❄️", slug: cooling, forum: "<#1579265634557104199>", team: Cooling, subsystems: [Radiators, Pumps, Fans, Pipework, Thermal Sim] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
