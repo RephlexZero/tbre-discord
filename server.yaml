@@ -15,8 +15,8 @@
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
 #
-# Software and systems only, for now: the subteam categories other than
-# controls and systems are hidden (`private: [Director] # hidden: software
+# Software, systems and cooling only, for now: the other subteam
+# categories are hidden (`private: [Director] # hidden: software
 # only`); everything shared stays. History is kept. To bring them back, delete those lines; the branch
 # `archive/full-server` has the server as it was.
 
@@ -29,7 +29,8 @@ concord:
 #   the subteams have one, so everyone, leads included, shows their subteam
 #   colour; Lead is hoisted, so leads still get their own group in the list.
 # - Families share a hue range: mechanical = blues/violets, electrical =
-#   greens, software = purples/pinks, operations = warm, aero = cyan.
+#   greens, software = purples/pinks, operations = warm, aero and cooling =
+#   cyan.
 # - Every colour is at least 3.5:1 against both Discord themes (#313338 dark,
 #   #ffffff light); Director's gold trades a little light-theme contrast for
 #   staying gold.
@@ -106,8 +107,9 @@ roles: # highest first
   - { key: inboard-mech, name: Inboard Mech, color: "#5483f1", hoist: true, mentionable: true }
   - { key: chassis, name: Chassis, color: "#7b7bf0", hoist: true, mentionable: true }
   - { key: vehicle-dynamics, name: Vehicle Dynamics, color: "#9e6df3", hoist: true, mentionable: true }
-  # Aero: cyan.
+  # Aero and cooling: cyans.
   - { key: aero, name: Aero, color: "#0d979c", hoist: true, mentionable: true }
+  - { key: cooling, name: Cooling, color: "#0b93bf", hoist: true, mentionable: true }
   # Electrical: greens.
   - { key: powertrain, name: Powertrain, color: "#659611", hoist: true, mentionable: true }
   - { key: electronics, name: Electronics, color: "#1c9d3c", hoist: true, mentionable: true }
@@ -185,7 +187,7 @@ tag_sets:
     - { name: Blocked, emoji: "🔴" }
     - { name: Resolved, emoji: "✅" }
   subteams:
-    [Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, VD, Driverless, Trackside, Statics]
+    [Mech Inboard, Mech Outboard, Powertrain, Elec, Systems, Controls, Aero, Cooling, VD, Driverless, Trackside, Statics]
   staff:
     - { name: Discussion, emoji: "💬" }
     - { name: Decision, emoji: "🎯" }
@@ -415,6 +417,12 @@ categories:
     name: "aero 🌬️"
     private: [Director] # hidden: software only
     vars: { emoji: "🌬️", slug: aero, forum: "<#1549722182354079819>", team: Aero, subsystems: [Front Wing, Rear Wing, Undertray, CFD, Wind Tunnel] }
+  cooling:
+    template: subteam
+    name: "cooling ❄️"
+    # New forum: no ID yet, so its topic names it as text. Swap in
+    # "<#id>" from concord.lock.json after the first apply.
+    vars: { emoji: "❄️", slug: cooling, forum: "#cooling-forum", team: Cooling, subsystems: [Radiators, Pumps, Fans, Pipework, Thermal Sim] }
   vehicle-dynamics:
     template: subteam
     name: "vehicle-dynamics 🪄"
@@ -476,6 +484,7 @@ onboarding:
     - engineering # engineering-main, interfaces, design-reviews
     - controls
     - systems
+    - cooling
     - voice
   prompts:
     - title: Which course are you on?
