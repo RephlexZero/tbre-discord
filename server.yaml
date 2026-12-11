@@ -15,7 +15,7 @@
 # - Permissions live on categories; channels stay synced unless they say
 #   otherwise. Server-wide powers live on roles, not per-channel overrides.
 #
-# Software, systems and cooling only, for now: the other subteam
+# Software, systems, cooling and statics only, for now: the other subteam
 # categories are hidden (`private: [Director] # hidden: software
 # only`); everything shared stays. History is kept. To bring them back, delete those lines; the branch
 # `archive/full-server` has the server as it was.
@@ -431,6 +431,41 @@ categories:
     name: "driverless 🤖"
     private: [Director] # hidden: software only
     vars: { emoji: "🤖", slug: driverless, forum: "<#1550239127906025743>", team: Driverless, subsystems: [Perception, SLAM, Planning, Control, Sim] }
+    # One forum per discipline, next to the template's driverless-main and
+    # driverless-forum (which stays the place for anything that spans them).
+    # Same settings and guidelines as the template's forum.
+    channels:
+      - key: driverless-mech-forum
+        type: forum
+        name: driverless-mech-forum
+        tags: [base, Steering Actuator, Brake Actuator, EBS, Sensor Mounts, Packaging]
+        require_tag: true
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: &driverless-guidelines |
+          One post per question, issue, test or order.
+          Title: short and specific ("Upright M8 thread stripped", not "help").
+          First message: what you need, why, the deadline, and who you need.
+          Tag the type and the subsystem. Switch to Resolved when it's done.
+      - key: driverless-elec-forum
+        type: forum
+        name: driverless-elec-forum
+        tags: [base, Compute, Sensors, Harness, Power, ASSI, RES]
+        require_tag: true
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: *driverless-guidelines
+      - key: driverless-software-forum
+        type: forum
+        name: driverless-software-forum
+        tags: [base, Perception, SLAM, Planning, Control, Sim]
+        require_tag: true
+        layout: list
+        sort: activity
+        auto_archive: 1w
+        guidelines: *driverless-guidelines
   trackside:
     template: subteam
     name: "trackside 🏎️"
@@ -439,7 +474,6 @@ categories:
   statics:
     template: subteam
     name: "statics 📈"
-    private: [Director] # hidden: software only
     vars: { emoji: "📈", slug: statics, forum: "<#1560617579477868664>", team: Statics, subsystems: [Business Plan, Cost Report, Design Event, Sponsorship, Outreach] }
 
   voice:
@@ -483,6 +517,7 @@ onboarding:
     - controls
     - systems
     - cooling
+    - statics
     - voice
   prompts:
     - title: Which course are you on?
